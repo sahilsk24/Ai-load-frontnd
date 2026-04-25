@@ -1,0 +1,42 @@
+<!-- store.component.html -->
+
+<!-- Header -->
+<header>
+  <div class="brand">
+     <img src="assets/logo.png">  Flash Sale <span class="dot"></span>
+  </div>
+  <div class="nav-btns">
+    <button class="btn btn-primary" (click)="openDashboard()">Dashboard</button>
+    <button class="btn" (click)="logout()">Logout</button>
+  </div>
+</header>
+
+<!-- Hero Strip -->
+<div class="hero-strip">⚡ Limited Time Offers — AI-Curated Deals Just For You ⚡</div>
+
+<!-- Section Header -->
+<div class="section-header">
+  <h2>TODAY'S <em>FLASH</em> PICKS</h2>
+  <p>🤖 AI-powered recommendations updated in real time</p>
+</div>
+
+<!-- Product Grid -->
+<div class="product-grid">
+  <div class="product-card" *ngFor="let product of products">
+    <div class="img-wrap">
+  <img [src]="product.image" [alt]="product.name" />
+</div>
+    <div class="card-body">
+      <h4>{{ product.name }}</h4>
+      <div class="price-row">
+        <span class="price">₹{{ product.price }}</span>
+        <button class="buy-btn" (click)="buyProduct(product)">Buy Now</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Loading -->
+<div class="loading" *ngIf="loading">
+  🤖 AI Load Balancer is selecting optimal server...
+</div>

@@ -1,0 +1,284 @@
+
+/* Page background */
+:host {
+  display: block;
+  background: var(--white);
+  font-family: 'DM Sans', sans-serif;
+  color: var(--cream);
+  min-height: 100vh;
+}
+
+/* ── Header ── */
+header {
+  background: var(--white);
+  padding: 18px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  border-bottom: 2px solid var(--red);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+/* ── Brand ── */
+
+.brand img {
+  height: 32px; 
+  width: auto;
+  object-fit: contain;
+}
+.brand {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(22px, 4vw, 32px);
+  letter-spacing: 2px;
+  color: var(--cream);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.brand span.dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  background: var(--red);
+  border-radius: 50%;
+  animation: blink 1.4s infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.3; }
+}
+
+/* ── Nav Buttons ── */
+.nav-btns {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* ── Shared Button Base ── */
+.btn {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 600;
+  font-size: 13px;
+  padding: 9px 20px;
+  border-radius: 4px;
+  cursor: pointer;
+  border: 2px solid var(--cream);
+  background: transparent;
+  color: var(--cream);
+  letter-spacing: 0.5px;
+  transition: background 0.18s, color 0.18s;
+}
+
+.btn:hover {
+  background: var(--cream);
+  color: var(--white);
+}
+
+/* ── Primary Button (Dashboard) ── */
+.btn.btn-primary {
+  border-color: var(--red);
+  background: var(--red);
+  color: var(--white);
+}
+
+.btn.btn-primary:hover {
+  background: transparent;
+  color: var(--red);
+}
+
+/* ── Hero Strip ── */
+.hero-strip {
+  background: var(--red);
+  text-align: center;
+  padding: 10px 20px;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(13px, 2.5vw, 16px);
+  letter-spacing: 3px;
+  color: var(--cream1);
+}
+
+/* ── Section Header ── */
+.section-header {
+  text-align: center;
+  padding: 40px 20px 28px;
+}
+
+.section-header h2 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(32px, 6vw, 56px);
+  letter-spacing: 3px;
+  color: var(--cream);
+  line-height: 1;
+}
+
+.section-header h2 em {
+  color: var(--red);
+  font-style: normal;
+}
+
+.section-header p {
+  font-size: 14px;
+  color: var(--navy);
+  opacity: 0.55;
+  margin-top: 6px;
+  letter-spacing: 0.5px;
+}
+
+/* ── Product Grid ── */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 20px;
+  padding: 0 24px 60px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* ── Product Card ── */
+.product-card {
+  background: var(--white);
+  border: 1px solid rgba(245, 240, 232, 0.1);
+  border-radius: 6px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.2s, border-color 0.2s;
+}
+
+.product-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--red);
+}
+
+
+ /* ── Product Image ── */
+.product-card .img-wrap {
+  background: #12122a;
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  overflow: hidden;
+}
+
+.product-card .img-wrap img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;  
+}
+
+
+
+
+.product-card .card-body {
+  padding: 16px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.product-card h4 {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--cream);
+}
+
+/* ── Price Row ── */
+.price-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+}
+
+.price {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 22px;
+  letter-spacing: 1px;
+  color: var(--red);
+}
+
+/* ── Buy Now Button ── */
+.buy-btn {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 600;
+  font-size: 13px;
+  padding: 8px 18px;
+  border-radius: 4px;
+  cursor: pointer;
+  border: 2px solid var(--red);
+  background: var(--red);
+  color: var(--white);
+  letter-spacing: 0.4px;
+  transition: background 0.18s, color 0.18s;
+  white-space: nowrap;
+}
+
+.buy-btn:hover {
+  background: transparent;
+  color: var(--red);
+}
+
+/* ── Loading Banner ── */
+.loading {
+  text-align: center;
+  margin: 0 auto 30px;
+  padding: 14px 22px;
+  max-width: 420px;
+  background: var(--white);
+  border: 1px solid var(--red);
+  border-radius: 4px;
+  color: var(--cream);
+  font-size: 14px;
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.8; }
+  50%       { opacity: 0.4; }
+}
+
+/* ── Responsive: Tablet ── */
+@media (max-width: 600px) {
+  header {
+    padding: 14px 16px;
+  }
+
+  .product-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    padding: 0 14px 50px;
+  }
+
+  .btn {
+    padding: 8px 14px;
+    font-size: 12px;
+  }
+}
+
+/* ── Responsive: Mobile ── */
+@media (max-width: 380px) {
+  .product-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .nav-btns {
+    width: 100%;
+  }
+
+  .btn {
+    flex: 1;
+    text-align: center;
+  }
+}

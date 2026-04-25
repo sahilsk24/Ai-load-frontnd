@@ -1,0 +1,136 @@
+<div *ngIf="loading" class="loading">
+  ⏳ Loading overview...
+</div>
+
+<div *ngIf="!loading && dashboard" class="overview-container">
+
+  <div class="header">
+    <h2>System Overview</h2>
+    <button class="refresh-btn" (click)="loadData()">🔄 Refresh</button>
+  </div>
+
+  <!-- Top Stats Grid -->
+  <div class="stats-grid">
+
+    <!-- User Statistics -->
+    <div class="card">
+      <h3>👥 User Statistics</h3>
+      <div class="stat-item">
+        <span class="stat-label">Total Users</span>
+        <span class="stat-value">{{ dashboard.userStats.totalUsers }}</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-label">Active Users</span>
+        <span class="stat-value stat-success">{{ dashboard.userStats.activeUsers }}</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-label">Inactive Users</span>
+        <span class="stat-value stat-warning">{{ dashboard.userStats.inactiveUsers }}</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-label">New Users Today</span>
+        <span class="stat-value stat-info">{{ dashboard.userStats.newUsersToday }}</span>
+      </div>
+    </div>
+
+    <!-- System Overview -->
+    <div class="card">
+      <h3>🖥️ System Overview</h3>
+      <div class="stat-item">
+        <span class="stat-label">Total Servers</span>
+        <span class="stat-value">{{ dashboard.systemOverview.totalServers }}</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-label">Active Servers</span>
+        <span class="stat-value stat-success">{{ dashboard.systemOverview.activeServers }}</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-label">Inactive Servers</span>
+        <span class="stat-value stat-warning">{{ dashboard.systemOverview.inactiveServers }}</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-label">Overloaded Servers</span>
+        <span class="stat-value stat-danger">{{ dashboard.systemOverview.overloadedServers }}</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-label">Total Requests Today</span>
+        <span class="stat-value">{{ dashboard.systemOverview.totalRequestsToday }}</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-label">Avg Response Time</span>
+        <span class="stat-value">{{ dashboard.systemOverview.averageResponseTime | number:'1.2-2' }} ms</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Server Health Table -->
+  <div class="card">
+    <h3>🩺 Server Health</h3>
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Server Name</th>
+            <th>Status</th>
+            <th>CPU %</th>
+            <th>Memory %</th>
+            <th>Current Load</th>
+            <th>Total Requests</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let s of dashboard.serverHealthList">
+            <td class="server-name">{{ s.serverName }}</td>
+            <td>
+              <span class="status-badge" [ngClass]="s.status.toLowerCase()">
+                {{ s.status }}
+              </span>
+            </td>
+            <td>
+              <span class="usage-value" [ngClass]="getCpuClass(s.cpuUsage)">
+                {{ s.cpuUsage | number:'1.2-2' }}%
+              </span>
+            </td>
+            <td>
+              <span class="usage-value" [ngClass]="getMemoryClass(s.memoryUsage)">
+                {{ s.memoryUsage | number:'1.2-2' }}%
+              </span>
+            </td>
+            <td class="load-value">{{ s.currentLoad }}</td>
+            <td class="requests-value">{{ s.totalRequestsHandled }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Load Distribution -->
+  <div class="card">
+    <h3>📊 Load Distribution</h3>
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Server Name</th>
+            <th>Requests Handled</th>
+            <th>Load Percentage</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let load of dashboard.loadDistribution">
+            <td class="server-name">{{ load.serverName }}</td>
+            <td class="requests-value">{{ load.requestsHandled }}</td>
+            <td>
+              <div class="load-bar-container">
+                <div class="load-bar" [style.width.%]="load.loadPercentage"></div>
+                <span class="load-percentage">{{ load.loadPercentage | number:'1.1-1' }}%</span>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>

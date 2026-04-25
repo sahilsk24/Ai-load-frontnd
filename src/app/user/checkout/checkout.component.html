@@ -1,0 +1,45 @@
+<div class="checkout-card" *ngIf="orderData">
+  <h2>🧾 Order Confirmed</h2>
+
+  <p><strong>Product:</strong> {{ orderData.product.name }}</p>
+  <p><strong>Price:</strong> ₹{{ orderData.product.price }}</p>
+  <p><strong>Order ID:</strong> {{ orderData.orderId }}</p>
+
+  <hr>
+
+  <h3>🤖 AI Load Balancer Decision</h3>
+  <p><strong>Assigned Server:</strong> {{ orderData.assignedServer }}</p>
+  <p><strong>Server IP:</strong> {{ orderData.serverIp }}</p>
+  <p><strong>Response Time:</strong> {{ orderData.responseTime }}</p>
+  <!-- <p><strong>Routing Method:</strong> {{ orderData.selectionMethod }}</p> -->
+   <p>
+  <strong>Routing Method:</strong>
+
+  <ng-container [ngSwitch]="orderData.selectionMethod">
+
+    <span *ngSwitchCase="'AI_ML'">
+      🤖 AI Load Balancer (Machine Learning)
+    </span>
+
+    <span *ngSwitchCase="'RULE_BASED'">
+      ⚙️ Smart Load Balancer (Fallback Mode)
+    </span>
+
+    <span *ngSwitchDefault>
+      Standard Load Balancing
+    </span>
+
+  </ng-container>
+</p>
+<p>Raw Value: {{ orderData.selectionMethod }}</p>
+  <hr>
+
+  <h3>📱 Scan QR to Pay</h3>
+ <img 
+  [src]="'https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=' + orderData.orderId"
+  alt="Payment QR Code"
+/>
+
+  <br><br>
+  <button (click)="goHome()">Back to Home</button>
+</div>

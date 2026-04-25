@@ -1,0 +1,40 @@
+<div class="load-distribution-container">
+  
+  <div class="header">
+    <h2>Load Distribution</h2>
+    <button class="refresh-btn" (click)="loadData()">🔄 Refresh</button>
+  </div>
+
+  <div *ngIf="loading" class="loading">
+    ⏳ Loading load distribution data...
+  </div>
+
+  <div *ngIf="!loading && loadData$ && loadData$.length > 0" class="card">
+    <table>
+      <thead>
+        <tr>
+          <th>Server Name</th>
+          <th>Requests Handled</th>
+          <th>Load Percentage</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let load of loadData$">
+          <td class="server-name">{{ load.serverName }}</td>
+          <td class="requests">{{ load.requestsHandled }}</td>
+          <td>
+            <div class="load-bar-container">
+              <div class="load-bar" [style.width.%]="load.loadPercentage"></div>
+              <span class="load-percentage">{{ load.loadPercentage | number:'1.1-1' }}%</span>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div *ngIf="!loading && loadData$ && loadData$.length === 0" class="no-data">
+    No load distribution data available
+  </div>
+
+</div>

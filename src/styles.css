@@ -1,1 +1,31 @@
 /* You can add global styles to this file, and also import other style files */
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;600&display=swap');
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: var(--color-dark-navy);
+  min-height: 100vh;
+}
+
+
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+:root{
+  --primary-color:blue;
+  --secondary-color:lightgray;
+  --third-color:gray;
+  --fourth-color:white;
+
+  /* user CSS */
+  --white:white;
+   --black: #0A0A0A;
+  --cream1: #F5F0E8;
+  --cream:#eaa12c;
+
+  --red:   #FF3C2F;
+  --navy:  #1A1A2E;
+
+}

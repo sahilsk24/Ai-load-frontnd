@@ -1,0 +1,39 @@
+<div class="accounting-container">
+  
+  <div class="header">
+    <h2>User Accounting Report</h2>
+    <button class="refresh-btn" (click)="loadData()">🔄 Refresh</button>
+  </div>
+
+  <div *ngIf="loading" class="loading">
+    ⏳ Loading user data...
+  </div>
+
+  <div *ngIf="!loading && users" class="card">
+    <table>
+      <thead>
+        <tr>
+          <th>User ID</th>
+          <th>Username</th>
+          <th>Email</th>
+          <th>Total Requests</th>
+          <th>Avg Response Time</th>
+          <th>Total Time Spent</th>
+          <th>Login Count</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let user of users">
+          <td class="user-id">{{ user.userId }}</td>
+          <td class="username">{{ user.username }}</td>
+          <td class="email">{{ user.email }}</td>
+          <td class="requests">{{ user.totalRequests }}</td>
+          <td class="response-time">{{ user.averageResponseTime | number:'1.2-2' }} ms</td>
+          <td class="time-spent">{{ formatTimeSpent(user.totalTimeSpent) }}</td>
+          <td class="login-count">{{ user.loginCount }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</div>

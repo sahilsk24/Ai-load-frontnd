@@ -1,0 +1,99 @@
+<!-- <div *ngIf="loading">Loading admin dashboard...</div>
+
+<div *ngIf="dashboard">
+
+  <h2>Admin Dashboard</h2> -->
+
+  <!-- User Stats -->
+  <!-- <div class="card">
+    <h3>User Statistics</h3>
+    <p>Total Users: {{ dashboard.userStats.totalUsers }}</p>
+    <p>Active Users: {{ dashboard.userStats.activeUsers }}</p>
+    <p>Inactive Users: {{ dashboard.userStats.inactiveUsers }}</p>
+    <p>New Users Today: {{ dashboard.userStats.newUsersToday }}</p>
+  </div> -->
+
+  <!-- System Overview -->
+  <!-- <div class="card">
+    <h3>System Overview</h3>
+    <p>Total Servers: {{ dashboard.systemOverview.totalServers }}</p>
+    <p>Active Servers: {{ dashboard.systemOverview.activeServers }}</p>
+    <p>Overloaded Servers: {{ dashboard.systemOverview.overloadedServers }}</p>
+    <p>Total Requests Today: {{ dashboard.systemOverview.totalRequestsToday }}</p>
+    <p>Avg Response Time: {{ dashboard.systemOverview.averageResponseTime }} ms</p>
+  </div> -->
+
+  <!-- Server Health -->
+  <!-- <div class="card">
+    <h3>Server Health</h3>
+
+    <table>
+      <tr>
+        <th>Name</th>
+        <th>Status</th>
+        <th>CPU %</th>
+        <th>Memory %</th>
+        <th>Load</th>
+      </tr>
+
+      <tr *ngFor="let s of dashboard.serverHealthList">
+        <td>{{ s.serverName }}</td>
+        <td>{{ s.status }}</td>
+        <td>{{ s.cpuUsage }}</td>
+        <td>{{ s.memoryUsage }}</td>
+        <td>{{ s.currentLoad }}</td>
+      </tr>
+    </table>
+  </div>
+
+</div> -->
+
+<div class="admin-container">
+  
+  <!-- Navigation Bar -->
+  <nav class="admin-navbar">
+    <div class="nav-header">
+      <h1>Admin Dashboard</h1>
+      <button class="logout-btn" (click)="logout()">Logout</button>
+    </div>
+    <div class="nav-tabs">
+      <button 
+        class="nav-tab" 
+        [class.active]="activeTab === 'overview'"
+        (click)="switchTab('overview')">
+        <span class="tab-icon">📊</span>
+        Overview
+      </button>
+      <button 
+        class="nav-tab" 
+        [class.active]="activeTab === 'servers'"
+        (click)="switchTab('servers')">
+        <span class="tab-icon">🖥️</span>
+        Server Health
+      </button>
+      <button 
+        class="nav-tab" 
+        [class.active]="activeTab === 'users'"
+        (click)="switchTab('users')">
+        <span class="tab-icon">👥</span>
+        User Accounting
+      </button>
+      <button 
+        class="nav-tab" 
+        [class.active]="activeTab === 'load'"
+        (click)="switchTab('load')">
+        <span class="tab-icon">📈</span>
+        Load Distribution
+      </button>
+    </div>
+  </nav>
+
+  <!-- Content Area -->
+  <div class="admin-content">
+   <app-admin-overview *ngIf="activeTab === 'overview'"></app-admin-overview>
+    <app-server-health *ngIf="activeTab === 'servers'"></app-server-health>
+    <app-user-accounting *ngIf="activeTab === 'users'"></app-user-accounting>
+    <app-load-distribution *ngIf="activeTab === 'load'"></app-load-distribution>
+  </div>
+
+</div>

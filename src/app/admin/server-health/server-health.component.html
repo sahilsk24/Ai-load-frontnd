@@ -1,0 +1,148 @@
+<div class="server-health-container">
+  
+  <div class="header">
+    <h2>Server Health Monitor</h2>
+    <button class="refresh-btn" (click)="loadData()">🔄 Refresh</button>
+  </div>
+
+  <div *ngIf="loading" class="loading">
+    ⏳ Loading server data...
+  </div>
+
+  <div *ngIf="!loading && servers" class="card">
+    <table>
+      <thead>
+        <tr>
+          <th>Server Name</th>
+          <th>IP Address</th>
+          <th>Status</th>
+          <th>CPU Usage</th>
+          <th>Memory Usage</th>
+          <th>Current Load</th>
+          <th>Total Requests</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let server of servers">
+          <td class="server-name">{{ server.serverName }}</td>
+          <td class="ip-address">{{ server.serverIp }}</td>
+          <td>
+            <span class="status-badge" [ngClass]="server.status.toLowerCase()">
+              {{ server.status }}
+            </span>
+          </td>
+          <td>
+            <span class="usage-value" [ngClass]="getCpuClass(server.cpuUsage)">
+              {{ server.cpuUsage | number:'1.2-2' }}%
+            </span>
+          </td>
+          <td>
+            <span class="usage-value" [ngClass]="getMemoryClass(server.memoryUsage)">
+              {{ server.memoryUsage | number:'1.2-2' }}%
+            </span>
+          </td>
+          <td class="load-value">{{ server.currentLoad }}</td>
+          <td class="requests-value">{{ server.totalRequestsHandled }}</td>
+        </tr>
+      </tbody>
+    </table>
+  
+
+ <div *ngIf="mlDecision" class="card ai-card">
+    <h3>🤖 AI Load Balancer Decision</h3>
+
+    <p><b>Selected Server:</b> {{ mlDecision.selected_server_name }}</p>
+    <p><b>Server ID:</b> {{ mlDecision.selected_server }}</p>
+    <p><b>Confidence Score:</b> {{ mlDecision.confidence_score }}</p>
+  </div>
+
+
+  <!-- CURRENT AI ANALYSIS -->
+  <div *ngIf="currentDecision.length > 0" class="card">
+
+    <h3>⚙️ Current Decision Analysis</h3>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Server</th>
+          <th>Server Score</th>
+          <th>Behavior Penalty</th>
+          <th>Final Score</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let s of currentDecision">
+
+          <td>{{ s.server_name }}</td>
+          <td>{{ s.server_score | number:'1.2-2' }}</td>
+          <td>{{ s.behavior_penalty | number:'1.2-2' }}</td>
+          <td>{{ s.final_score | number:'1.2-2' }}</td>
+
+        </tr>
+      </tbody>
+    </table>
+
+  </div>
+
+
+  <!-- PREVIOUS AI DECISIONS -->
+  <div *ngIf="previousDecisions.length > 0" class="card">
+
+    <h3>📊 Previous AI Decisions</h3>
+
+    <table>
+
+      <thead>
+        <tr>
+          <th>Time</th>
+          <th>User</th>
+          <th>Selected Server</th>
+          <th>Score</th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+        <tr *ngFor="let h of previousDecisions">
+
+          <td>{{ h.timestamp }}</td>
+          <td>{{ h.user_id }}</td>
+          <td>{{ h.selected_server }}</td>
+          <td>{{ h.final_score }}</td>
+
+        </tr>
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+
+  <!-- CALCULATION EXPLANATION -->
+  <div class="card explanation">
+
+    <h3>⚙️ Load Balancing Calculation</h3>
+
+    <p>
+    Server Score =
+    0.4 × CPU +
+    0.3 × Memory +
+    0.2 × Requests +
+    0.1 × Response Time
+    </p>
+
+    <p>
+    Lowest score server is selected by the AI model.
+    </p>
+
+  </div>
+
+
+  </div>
+
+
+
+ 
